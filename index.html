@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101828">
+  <meta name="description" content="API 없이 사용하는 Threads 쿠팡 파트너스 글·이미지 제작기">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Threads 쿠팡 파트너스 제작기</title>
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">NO API · PC & MOBILE</p>
+      <h1>Threads 쿠팡 파트너스 제작기</h1>
+      <p>입력한 제품 정보로 글 3종을 만들고, 실제 상품사진을 1:1 이미지로 편집합니다.</p>
+    </div>
+    <button id="installBtn" class="button secondary hidden" type="button">홈 화면에 설치</button>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="section-head">
+        <b>1</b>
+        <div>
+          <h2>상품 정보 입력</h2>
+          <p>상세페이지에서 직접 확인한 내용만 넣으세요.</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <label class="field full">
+          <span>상품명 *</span>
+          <input id="productName" type="text" placeholder="예: 휴대용 선풍기">
+        </label>
+
+        <label class="field full">
+          <span>쿠팡 파트너스 링크 *</span>
+          <input id="partnerLink" type="url" inputmode="url" placeholder="https://link.coupang.com/a/...">
+        </label>
+
+        <label class="field">
+          <span>주요 대상</span>
+          <select id="targetUser">
+            <option>외출이 잦은 분</option>
+            <option>직장인</option>
+            <option>학생</option>
+            <option>자취생</option>
+            <option>부모님</option>
+            <option>주부</option>
+            <option>운전자</option>
+            <option>여행을 자주 다니는 분</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>글 작성 방식</span>
+          <select id="tone">
+            <option value="natural">자연스러운 대화형</option>
+            <option value="problem">불편 해결형</option>
+            <option value="check">구매 기준형</option>
+            <option value="simple">짧고 담백한 형</option>
+          </select>
+        </label>
+
+        <label class="field full">
+          <span>사용 상황</span>
+          <input id="useCase" type="text" placeholder="예: 출퇴근길, 야외 대기, 책상 위">
+        </label>
+
+        <label class="field full">
+          <span>확인된 특징 1</span>
+          <input id="feature1" type="text" placeholder="예: 접어서 탁상용으로 사용할 수 있음">
+        </label>
+
+        <label class="field full">
+          <span>확인된 특징 2</span>
+          <input id="feature2" type="text" placeholder="예: 배터리 잔량 표시">
+        </label>
+
+        <label class="field full">
+          <span>확인된 특징 3</span>
+          <input id="feature3" type="text" placeholder="예: 휴대폰 거치 가능">
+        </label>
+
+        <label class="field full">
+          <span>구매 전 확인할 사항</span>
+          <input id="checkPoint" type="text" placeholder="예: 무게, 크기, 충전 방식, 사용 시간">
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="generateBtn" class="button primary" type="button">글 3종 만들기</button>
+        <button id="sampleBtn" class="button secondary" type="button">예시 입력</button>
+        <button id="resetBtn" class="button ghost" type="button">초기화</button>
+      </div>
+
+      <p class="warning">이 프로그램은 쿠팡 링크를 열거나 제품 정보를 검색하지 않습니다. 입력한 내용만 사용합니다.</p>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <b>2</b>
+        <div>
+          <h2>개별 복사 결과</h2>
+          <p>생성된 글은 직접 수정한 뒤 각각 복사할 수 있습니다.</p>
+        </div>
+      </div>
+
+      <article class="output">
+        <div class="output-title">
+          <h3>① 쓰레드 본문</h3>
+          <small><span id="bodyCount">0</span>/450자</small>
+        </div>
+        <textarea id="threadBody" rows="11" placeholder="글 3종 만들기를 누르면 생성됩니다."></textarea>
+        <button class="button copy" data-target="threadBody">본문 복사</button>
+      </article>
+
+      <article class="output">
+        <div class="output-title">
+          <h3>② 참여 댓글</h3>
+          <small><span id="engagementCount">0</span>자</small>
+        </div>
+        <textarea id="engagementComment" rows="4" placeholder="참여 댓글이 생성됩니다."></textarea>
+        <button class="button copy" data-target="engagementComment">참여 댓글 복사</button>
+      </article>
+
+      <article class="output">
+        <div class="output-title">
+          <h3>③ 링크 댓글</h3>
+          <small><span id="linkCount">0</span>/160자</small>
+        </div>
+        <textarea id="linkComment" rows="5" placeholder="링크 댓글이 생성됩니다."></textarea>
+        <button class="button copy" data-target="linkComment">링크 댓글 복사</button>
+      </article>
+    </section>
+
+    <section class="card image-card">
+      <div class="section-head">
+        <b>3</b>
+        <div>
+          <h2>상품 이미지 만들기</h2>
+          <p>AI 이미지 생성 대신 업로드한 실제 상품사진을 정사각형 이미지로 편집합니다.</p>
+        </div>
+      </div>
+
+      <div class="image-form">
+        <label class="upload">
+          <input id="imageUpload" type="file" accept="image/png,image/jpeg,image/webp">
+          <strong>상품사진 선택</strong>
+          <small>PNG · JPG · WebP</small>
+        </label>
+
+        <label class="field">
+          <span>배경</span>
+          <select id="backgroundStyle">
+            <option value="warm">따뜻한 베이지</option>
+            <option value="sky">맑은 하늘</option>
+            <option value="mint">산뜻한 민트</option>
+            <option value="gray">깔끔한 그레이</option>
+            <option value="white">순백색</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>사진 배치</span>
+          <select id="fitMode">
+            <option value="contain">전체가 보이게</option>
+            <option value="cover">화면을 채우게</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>여백</span>
+          <input id="paddingRange" type="range" min="20" max="180" value="80">
+        </label>
+
+        <label class="checkbox">
+          <input id="shadowToggle" type="checkbox" checked>
+          <span>그림자 적용</span>
+        </label>
+      </div>
+
+      <div class="canvas-box">
+        <canvas id="imageCanvas" width="1080" height="1080"></canvas>
+        <div id="canvasPlaceholder" class="placeholder">상품사진을 선택하면 미리보기가 나타납니다.</div>
+      </div>
+
+      <div class="actions">
+        <button id="downloadBtn" class="button primary" type="button" disabled>PNG 이미지 저장</button>
+        <button id="clearImageBtn" class="button ghost" type="button">사진 지우기</button>
+      </div>
+
+      <p class="warning">새 이미지를 그리는 기능은 아닙니다. 사용 권한이 있는 실제 상품사진을 업로드해 편집하세요.</p>
+    </section>
+
+    <section class="card guide">
+      <div class="section-head">
+        <b>4</b>
+        <div>
+          <h2>Threads 게시 순서</h2>
+        </div>
+      </div>
+      <ol>
+        <li>쓰레드 본문을 새 게시물로 등록</li>
+        <li>본인 게시물에 참여 댓글 등록</li>
+        <li>그 아래에 링크 댓글 등록</li>
+        <li>저장한 정사각형 상품 이미지를 본문에 첨부</li>
+      </ol>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <footer>외부 API·로그인·서버 전송 없이 브라우저 안에서만 동작합니다.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
